@@ -1,0 +1,428 @@
+/* ============================================================
+   SeatBook v1.0 - 图书馆座位预约系统 自定义样式
+   基于 UI 规范 docs/05-页面卡与UI规范.md
+   视觉方向：安静学习感 (Library Study Vibe)
+   ============================================================ */
+
+/* --- 基础重置与变量 --- */
+:root {
+  --color-primary: #0D6EFD;
+  --color-dark: #212529;
+  --color-light-bg: #F8F9FA;
+  --color-card-bg: #FFFFFF;
+  --color-text: #212529;
+  --color-text-secondary: #6C757D;
+  --color-border: #DEE2E6;
+  --color-available: #198754;
+  --color-booked: #DC3545;
+  --color-maintenance: #FFC107;
+  --color-pending: #0D6EFD;
+  --color-completed: #6C757D;
+  --color-cancelled: #6C757D;
+
+  --card-radius: 8px;
+  --btn-radius: 6px;
+  --badge-radius: 4px;
+  --card-shadow: 0 1px 3px rgba(0,0,0,0.1);
+  --nav-height: 56px;
+  --spacing-base: 16px;
+}
+
+body {
+  background-color: var(--color-light-bg);
+  font-family: -apple-system, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  color: var(--color-text);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* --- 用户端导航 --- */
+.nav-user {
+  background: var(--color-primary);
+  height: var(--nav-height);
+  color: #fff;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+.nav-user .nav-link {
+  color: rgba(255,255,255,0.85);
+  font-size: 14px;
+  padding: 4px 10px;
+  border-radius: var(--btn-radius);
+}
+.nav-user .nav-link:hover,
+.nav-user .nav-link.active {
+  color: #fff;
+  background: rgba(255,255,255,0.15);
+}
+.nav-user .brand {
+  font-size: 18px;
+  font-weight: 600;
+  color: #fff;
+  text-decoration: none;
+}
+.nav-user .form-select-sm {
+  font-size: 13px;
+  border-radius: var(--btn-radius);
+  border: none;
+  min-width: 90px;
+}
+
+/* --- 管理端导航 --- */
+.nav-admin {
+  background: var(--color-dark);
+  height: var(--nav-height);
+  color: #fff;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+.nav-admin .nav-link {
+  color: rgba(255,255,255,0.8);
+  font-size: 14px;
+  padding: 6px 14px;
+  border-radius: var(--btn-radius);
+}
+.nav-admin .nav-link:hover,
+.nav-admin .nav-link.active {
+  color: #fff;
+  background: rgba(255,255,255,0.12);
+}
+.nav-admin .brand {
+  font-size: 16px;
+  font-weight: 600;
+  color: #fff;
+  text-decoration: none;
+}
+
+/* --- 卡片组件 --- */
+.card-custom {
+  background: var(--color-card-bg);
+  border-radius: var(--card-radius);
+  box-shadow: var(--card-shadow);
+  border: none;
+  padding: var(--spacing-base);
+}
+.card-custom:hover {
+  box-shadow: 0 2px 8px rgba(0,0,0,0.12);
+}
+
+/* --- 按钮统一样式 --- */
+.btn-custom {
+  border-radius: var(--btn-radius);
+  font-size: 14px;
+  padding: 8px 20px;
+  font-weight: 500;
+}
+.btn-custom-sm {
+  border-radius: var(--btn-radius);
+  font-size: 13px;
+  padding: 4px 12px;
+}
+.btn-custom-lg {
+  border-radius: var(--btn-radius);
+  font-size: 16px;
+  padding: 12px 24px;
+}
+/* 底部固定按钮容器 */
+.fixed-bottom-btn {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 12px var(--spacing-base);
+  background: var(--color-card-bg);
+  box-shadow: 0 -2px 8px rgba(0,0,0,0.06);
+  z-index: 90;
+}
+/* 移动端底部留白 */
+.mobile-bottom-safe {
+  padding-bottom: 80px;
+}
+
+/* --- 状态标签 --- */
+.badge-status {
+  font-size: 12px;
+  padding: 3px 10px;
+  border-radius: var(--badge-radius);
+  font-weight: 500;
+  display: inline-block;
+}
+.badge-available { background: var(--color-available); color: #fff; }
+.badge-booked { background: var(--color-booked); color: #fff; }
+.badge-maintenance { background: var(--color-maintenance); color: var(--color-dark); }
+.badge-pending { background: var(--color-pending); color: #fff; }
+.badge-completed { background: var(--color-completed); color: #fff; }
+.badge-cancelled { background: var(--color-cancelled); color: #fff; }
+
+/* --- 状态色块(座位卡片用) --- */
+.status-bar {
+  height: 4px;
+  border-radius: 2px;
+  margin-bottom: 8px;
+}
+.status-bar.available { background: var(--color-available); }
+.status-bar.booked { background: var(--color-booked); }
+.status-bar.maintenance { background: var(--color-maintenance); }
+
+/* --- 座位卡片（用户端列表页） --- */
+.seat-card {
+  cursor: pointer;
+  transition: transform 0.1s ease;
+  text-decoration: none;
+  color: var(--color-text);
+  display: block;
+}
+.seat-card:hover {
+  transform: translateY(-1px);
+}
+.seat-card .seat-number {
+  font-size: 20px;
+  font-weight: 700;
+}
+.seat-card .seat-area {
+  font-size: 12px;
+  color: var(--color-text-secondary);
+}
+
+/* --- 管理端表格 --- */
+.table-admin {
+  font-size: 14px;
+  margin-bottom: 0;
+}
+.table-admin thead th {
+  background: var(--color-light-bg);
+  font-weight: 600;
+  font-size: 13px;
+  color: var(--color-text-secondary);
+  border-bottom: 1px solid var(--color-border);
+  padding: 12px 12px;
+  white-space: nowrap;
+}
+.table-admin tbody td {
+  padding: 12px;
+  vertical-align: middle;
+  border-bottom: 1px solid var(--color-border);
+}
+.table-admin tbody tr:hover {
+  background: rgba(13,110,253,0.03);
+}
+
+/* --- 统计卡片 --- */
+.stat-card {
+  text-align: center;
+  padding: 24px var(--spacing-base);
+}
+.stat-card .stat-number {
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+.stat-card .stat-label {
+  font-size: 14px;
+  color: var(--color-text-secondary);
+  margin-top: 4px;
+}
+.stat-card .stat-progress {
+  margin-top: 12px;
+}
+
+/* --- 空状态 --- */
+.empty-state {
+  text-align: center;
+  padding: 48px var(--spacing-base);
+  color: var(--color-text-secondary);
+}
+.empty-state .empty-icon {
+  font-size: 48px;
+  margin-bottom: 12px;
+  opacity: 0.4;
+}
+.empty-state .empty-text {
+  font-size: 15px;
+  margin-bottom: 16px;
+}
+
+/* --- 筛选栏 --- */
+.filter-bar {
+  padding: 12px 0;
+  background: var(--color-card-bg);
+  border-bottom: 1px solid var(--color-border);
+  position: sticky;
+  top: var(--nav-height);
+  z-index: 80;
+}
+.filter-bar .form-select {
+  font-size: 14px;
+  border-radius: var(--btn-radius);
+  border-color: var(--color-border);
+}
+
+/* --- 标签组(时段选择) --- */
+.time-slot-group .btn {
+  border-radius: var(--btn-radius);
+  font-size: 14px;
+  padding: 10px 16px;
+  border: 1px solid var(--color-border);
+  color: var(--color-text);
+  background: var(--color-card-bg);
+}
+.time-slot-group .btn:hover {
+  border-color: var(--color-primary);
+  color: var(--color-primary);
+}
+.time-slot-group .btn.active,
+.time-slot-group .btn-check:checked + .btn {
+  background: var(--color-primary);
+  color: #fff;
+  border-color: var(--color-primary);
+}
+
+/* --- 预约卡片(我的预约页) --- */
+.booking-card {
+  border-left: 4px solid var(--color-primary);
+}
+.booking-card.status-pending {
+  border-left-color: var(--color-pending);
+}
+.booking-card.status-completed {
+  border-left-color: var(--color-completed);
+}
+.booking-card.status-cancelled {
+  border-left-color: var(--color-cancelled);
+}
+
+/* --- 管理端登录 --- */
+.login-wrapper {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--spacing-base);
+  background: var(--color-light-bg);
+}
+.login-card {
+  width: 100%;
+  max-width: 400px;
+  padding: 32px;
+}
+
+/* --- 提示横幅 --- */
+.alert-custom {
+  border-radius: var(--btn-radius);
+  font-size: 14px;
+  border: none;
+}
+
+/* --- 自定义滚动条 --- */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #ccc;
+  border-radius: 3px;
+}
+
+/* --- 响应式容器 --- */
+@media (min-width: 992px) {
+  .user-container {
+    max-width: 960px;
+    margin: 0 auto;
+  }
+}
+
+/* --- 管理端侧边栏(桌面) --- */
+@media (min-width: 992px) {
+  .admin-layout {
+    display: flex;
+  }
+  .admin-sidebar {
+    width: 220px;
+    min-height: calc(100vh - var(--nav-height));
+    background: var(--color-dark);
+    padding-top: 16px;
+  }
+  .admin-sidebar .nav-link {
+    color: rgba(255,255,255,0.7);
+    padding: 10px 20px;
+    font-size: 14px;
+    border-radius: 0;
+  }
+  .admin-sidebar .nav-link:hover,
+  .admin-sidebar .nav-link.active {
+    color: #fff;
+    background: rgba(255,255,255,0.1);
+  }
+  .admin-main {
+    flex: 1;
+    padding: 24px;
+    min-height: calc(100vh - var(--nav-height));
+  }
+}
+@media (max-width: 991.98px) {
+  .admin-main {
+    padding: 12px;
+  }
+}
+
+/* --- 页面标题区 --- */
+.page-header {
+  margin-bottom: 16px;
+}
+.page-header h1 {
+  font-size: 20px;
+  font-weight: 700;
+  margin: 0;
+}
+
+/* --- 管理端操作栏 --- */
+.admin-actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+/* --- 时段标签(紧凑) --- */
+.time-tag {
+  font-size: 12px;
+  color: var(--color-text-secondary);
+  background: var(--color-light-bg);
+  padding: 2px 8px;
+  border-radius: var(--badge-radius);
+}
+
+/* --- 管理端卡片表格切换 --- */
+@media (max-width: 767.98px) {
+  .table-admin-responsive thead {
+    display: none;
+  }
+  .table-admin-responsive tbody td {
+    display: block;
+    padding: 8px 12px;
+    border-bottom: none;
+    font-size: 13px;
+  }
+  .table-admin-responsive tbody td::before {
+    content: attr(data-label);
+    font-weight: 600;
+    color: var(--color-text-secondary);
+    display: inline-block;
+    width: 80px;
+    font-size: 12px;
+  }
+  .table-admin-responsive tbody tr {
+    display: block;
+    background: var(--color-card-bg);
+    border-radius: var(--card-radius);
+    box-shadow: var(--card-shadow);
+    padding: 12px;
+    margin-bottom: 12px;
+    border: none;
+  }
+}

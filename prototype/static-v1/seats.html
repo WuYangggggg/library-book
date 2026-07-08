@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>座位列表 - 图书馆座位预约系统</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="css/style.css" rel="stylesheet">
+</head>
+<body>
+
+  <!-- 顶部导航 -->
+  <nav class="nav-user d-flex align-items-center px-3">
+    <a href="index.html" class="brand me-auto">
+      <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" viewBox="0 0 16 16" style="margin-right:4px;"><path fill-rule="evenodd" d="M15 8a.5.5 0 0 0-.5-.5H2.707l3.147-3.146a.5.5 0 1 0-.708-.708l-4 4a.5.5 0 0 0 0 .708l4 4a.5.5 0 0 0 .708-.708L2.707 8.5H14.5A.5.5 0 0 0 15 8z"/></svg>
+    </a>
+    <span style="font-size:16px; font-weight:600;">座位列表</span>
+    <div class="ms-auto d-flex align-items-center gap-2">
+      <span style="font-size:13px;opacity:0.8;">当前：</span>
+      <select class="form-select form-select-sm" style="background:#fff;color:#212529;">
+        <option selected>张三</option>
+        <option>李四</option>
+        <option>王五</option>
+      </select>
+    </div>
+  </nav>
+
+  <!-- 导航栏(首页/座位/我的预约) -->
+  <div style="background:#fff; border-bottom:1px solid var(--color-border); padding:8px 16px; display:flex; gap:8px; justify-content:center;">
+    <a href="index.html" class="btn btn-sm" style="border-radius:20px; color:var(--color-text-secondary);">首页</a>
+    <a href="seats.html" class="btn btn-sm" style="border-radius:20px; background:var(--color-primary); color:#fff; font-weight:500;">座位</a>
+    <a href="my-bookings.html" class="btn btn-sm" style="border-radius:20px; color:var(--color-text-secondary);">我的预约</a>
+  </div>
+
+  <!-- 筛选栏 -->
+  <div class="filter-bar px-3">
+    <div class="d-flex gap-2 align-items-center">
+      <label style="font-size:13px; color:var(--color-text-secondary); white-space:nowrap;">阅览室</label>
+      <select class="form-select form-select-sm" style="max-width:160px;">
+        <option value="">全部区域</option>
+        <option>二楼自习区</option>
+        <option>三楼阅览室</option>
+        <option>四楼电子阅览室</option>
+      </select>
+      <div class="ms-auto d-flex gap-2" style="font-size:12px; color:var(--color-text-secondary);">
+        <span><span style="display:inline-block;width:10px;height:10px;border-radius:2px;background:var(--color-available);"></span> 空闲</span>
+        <span><span style="display:inline-block;width:10px;height:10px;border-radius:2px;background:var(--color-booked);"></span> 已预约</span>
+        <span><span style="display:inline-block;width:10px;height:10px;border-radius:2px;background:var(--color-maintenance);"></span> 维护</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- 座位列表 -->
+  <div class="user-container mobile-bottom-safe px-3" style="padding-top:16px;">
+    <div class="row g-3">
+      <!-- 空闲 -->
+      <div class="col-6">
+        <a href="seat-detail.html" class="seat-card card-custom">
+          <div class="status-bar available"></div>
+          <div class="seat-number">A-01</div>
+          <div class="seat-area">二楼自习区</div>
+          <div class="mt-2">
+            <span class="badge-status badge-available">空闲</span>
+          </div>
+        </a>
+      </div>
+      <!-- 空闲 -->
+      <div class="col-6">
+        <a href="seat-detail.html" class="seat-card card-custom">
+          <div class="status-bar available"></div>
+          <div class="seat-number">A-02</div>
+          <div class="seat-area">二楼自习区</div>
+          <div class="mt-2">
+            <span class="badge-status badge-available">空闲</span>
+          </div>
+        </a>
+      </div>
+      <!-- 已预约 -->
+      <div class="col-6">
+        <div class="seat-card card-custom" style="cursor:default; opacity:0.75;">
+          <div class="status-bar booked"></div>
+          <div class="seat-number">A-03</div>
+          <div class="seat-area">二楼自习区</div>
+          <div class="mt-2">
+            <span class="badge-status badge-booked">已预约</span>
+          </div>
+        </div>
+      </div>
+      <!-- 空闲 -->
+      <div class="col-6">
+        <a href="seat-detail.html" class="seat-card card-custom">
+          <div class="status-bar available"></div>
+          <div class="seat-number">B-01</div>
+          <div class="seat-area">三楼阅览室</div>
+          <div class="mt-2">
+            <span class="badge-status badge-available">空闲</span>
+          </div>
+        </a>
+      </div>
+      <!-- 空闲 -->
+      <div class="col-6">
+        <a href="seat-detail.html" class="seat-card card-custom">
+          <div class="status-bar available"></div>
+          <div class="seat-number">B-02</div>
+          <div class="seat-area">三楼阅览室</div>
+          <div class="mt-2">
+            <span class="badge-status badge-available">空闲</span>
+          </div>
+        </a>
+      </div>
+      <!-- 已预约 -->
+      <div class="col-6">
+        <div class="seat-card card-custom" style="cursor:default; opacity:0.75;">
+          <div class="status-bar booked"></div>
+          <div class="seat-number">B-03</div>
+          <div class="seat-area">三楼阅览室</div>
+          <div class="mt-2">
+            <span class="badge-status badge-booked">已预约</span>
+          </div>
+        </div>
+      </div>
+      <!-- 维护中 -->
+      <div class="col-6">
+        <div class="seat-card card-custom" style="cursor:default; opacity:0.6;">
+          <div class="status-bar maintenance"></div>
+          <div class="seat-number">C-01</div>
+          <div class="seat-area">四楼电子阅览室</div>
+          <div class="mt-2">
+            <span class="badge-status badge-maintenance">维护中</span>
+          </div>
+        </div>
+      </div>
+      <!-- 空闲 -->
+      <div class="col-6">
+        <a href="seat-detail.html" class="seat-card card-custom">
+          <div class="status-bar available"></div>
+          <div class="seat-number">C-02</div>
+          <div class="seat-area">四楼电子阅览室</div>
+          <div class="mt-2">
+            <span class="badge-status badge-available">空闲</span>
+          </div>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
