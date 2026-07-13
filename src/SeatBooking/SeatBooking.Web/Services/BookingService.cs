@@ -133,6 +133,68 @@ public class BookingService : IBookingService
         }
     }
 
+    public async Task<BookingResult> AdminEndBookingAsync(int bookingId)
+    {
+        var booking = await _context.Bookings
+            .Include(b => b.Seat)
+            .FirstOrDefaultAsync(b => b.Id == bookingId);
+
+        if (booking == null)
+            return new BookingResult { Success = false, ErrorMessage = "预约不存在" };
+
+        if (booking.Status != BookingStatus.Pending)
+            return new BookingResult { Success = false, ErrorMessage = "该预约状态已变更" };
+
+        using var transaction = await _context.Database.BeginTransactionAsync();
+        try
+        {
+            booking.Status = BookingStatus.Completed;
+            booking.Seat.Status = SeatStatus.Available;
+            await _context.SaveChangesAsync();
+            await transaction.CommitAsync();
+            return new BookingResult { Success = true };
+        }
+        catch
+        {
+            await transaction.RollbackAsync();
+            throw;
+        }
+    }
+
+    public async Task<List<AdminBookingItem>> GetAllBookingsAsync(string? dateFilter, int? statusFilter, string? areaFilter)
+    {
+        var query = _context.Bookings
+            .Include(b => b.User)
+            .Include(b => b.Seat)
+            .AsQueryable();
+
+        if (!string.IsNullOrEmpty(dateFilter) && DateOnly.TryParse(dateFilter, out var date))
+            query = query.Where(b => b.BookingDate == date.ToDateTime(TimeOnly.MinValue));
+
+        if (statusFilter.HasValue)
+            query = query.Where(b => (int)b.Status == statusFilter.Value);
+
+        if (!string.IsNullOrEmpty(areaFilter))
+            query = query.Where(b => b.Seat.Area == areaFilter);
+
+        return await query
+            .OrderByDescending(b => b.CreatedAt)
+            .Select(b => new AdminBookingItem
+            {
+                Id = b.Id,
+                UserName = b.User.DisplayName,
+                SeatNumber = b.Seat.SeatNumber,
+                Area = b.Seat.Area,
+                DateDisplay = b.BookingDate.ToString("yyyy-MM-dd"),
+                TimeDisplay = b.StartTime.ToString("HH:mm") + "~" + b.EndTime.ToString("HH:mm"),
+                StatusText = b.Status == BookingStatus.Pending ? "待使用"
+                    : b.Status == BookingStatus.Completed ? "已结束"
+                    : "已取消",
+                StatusValue = (int)b.Status
+            })
+            .ToListAsync();
+    }
+
     public async Task<List<MyBookingItem>> GetMyBookingsAsync(int userId)
     {
         return await _context.Bookings
