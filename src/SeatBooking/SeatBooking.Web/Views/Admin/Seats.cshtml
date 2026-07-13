@@ -1,6 +1,150 @@
+@model SeatBooking.Web.Models.ViewModels.AdminSeatsViewModel
 @{
     ViewData["Title"] = "座位管理";
 }
 
 <h1>座位管理</h1>
-<p class="text-muted">此页面将在 Sprint 1 中实现。</p>
+
+@if (TempData["Success"] != null)
+{
+    <div class="alert alert-success">@TempData["Success"]</div>
+}
+@if (TempData["Error"] != null)
+{
+    <div class="alert alert-danger">@TempData["Error"]</div>
+}
+
+<button type="button" class="btn btn-primary mb-3" data-bs-toggle="modal" data-bs-target="#createModal">新增座位</button>
+
+@if (!Model.Seats.Any())
+{
+    <div class="text-center py-5">
+        <p class="text-muted">还没有座位，点击"新增"添加</p>
+    </div>
+}
+else
+{
+    <div class="table-responsive">
+        <table class="table table-hover">
+            <thead>
+                <tr>
+                    <th>编号</th>
+                    <th>区域</th>
+                    <th>描述</th>
+                    <th>状态</th>
+                    <th>操作</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var s in Model.Seats)
+                {
+                    <tr class="@(!s.IsActive ? "text-muted" : "")">
+                        <td>@s.SeatNumber</td>
+                        <td>@s.Area</td>
+                        <td>@s.Description</td>
+                        <td>
+                            <span class="badge @(s.StatusValue == 0 && s.IsActive ? "bg-success"
+                                : s.StatusValue == 1 && s.IsActive ? "bg-warning text-dark"
+                                : s.StatusValue == 2 && s.IsActive ? "bg-danger"
+                                : "bg-secondary")">
+                                @s.StatusText
+                            </span>
+                        </td>
+                        <td>
+                            @if (s.IsActive)
+                            {
+                                <button type="button" class="btn btn-outline-primary btn-sm" data-bs-toggle="modal"
+                                        data-bs-target="#editModal-@s.Id">编辑</button>
+
+                                @if (s.CanToggleMaintenance)
+                                {
+                                    <form method="post" asp-action="ToggleMaintenance" asp-route-id="@s.Id" style="display:inline;">
+                                        @Html.AntiForgeryToken()
+                                        <button type="submit" class="btn btn-outline-warning btn-sm">
+                                            @(s.StatusValue == 2 ? "恢复" : "维护")
+                                        </button>
+                                    </form>
+                                }
+
+                                @if (s.CanDelete)
+                                {
+                                    <form method="post" asp-action="DeleteSeat" asp-route-id="@s.Id" style="display:inline;"
+                                          onsubmit="return confirm('确定停用该座位？');">
+                                        @Html.AntiForgeryToken()
+                                        <button type="submit" class="btn btn-outline-danger btn-sm">停用</button>
+                                    </form>
+                                }
+                            }
+                        </td>
+                    </tr>
+
+                    <!-- Edit Modal -->
+                    <div class="modal fade" id="editModal-@s.Id" tabindex="-1">
+                        <div class="modal-dialog">
+                            <div class="modal-content">
+                                <form method="post" asp-action="EditSeat" asp-route-id="@s.Id">
+                                    @Html.AntiForgeryToken()
+                                    <div class="modal-header">
+                                        <h5 class="modal-title">编辑座位 @s.SeatNumber</h5>
+                                        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                                    </div>
+                                    <div class="modal-body">
+                                        <div class="mb-3">
+                                            <label class="form-label">座位编号</label>
+                                            <input name="SeatNumber" class="form-control" value="@s.SeatNumber" required />
+                                        </div>
+                                        <div class="mb-3">
+                                            <label class="form-label">区域</label>
+                                            <input name="Area" class="form-control" value="@s.Area" required />
+                                        </div>
+                                        <div class="mb-3">
+                                            <label class="form-label">描述</label>
+                                            <input name="Description" class="form-control" value="@s.Description" />
+                                        </div>
+                                    </div>
+                                    <div class="modal-footer">
+                                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">取消</button>
+                                        <button type="submit" class="btn btn-primary">保存</button>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                }
+            </tbody>
+        </table>
+    </div>
+}
+
+<!-- Create Modal -->
+<div class="modal fade" id="createModal" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <form method="post" asp-action="CreateSeat">
+                @Html.AntiForgeryToken()
+                <div class="modal-header">
+                    <h5 class="modal-title">新增座位</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="mb-3">
+                        <label class="form-label">座位编号</label>
+                        <input name="SeatNumber" class="form-control" placeholder="如 D-01" required />
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">区域</label>
+                        <input name="Area" class="form-control" placeholder="如 五楼研讨区" required />
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">描述</label>
+                        <input name="Description" class="form-control" placeholder="可选" />
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">取消</button>
+                    <button type="submit" class="btn btn-primary">新增</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
