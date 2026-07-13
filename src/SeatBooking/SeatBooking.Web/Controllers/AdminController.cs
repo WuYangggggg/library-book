@@ -12,12 +12,14 @@ public class AdminController : BaseController
     private readonly IAdminService _adminService;
     private readonly IBookingService _bookingService;
     private readonly ISeatService _seatService;
+    private readonly IStatsService _statsService;
 
-    public AdminController(IAdminService adminService, IBookingService bookingService, ISeatService seatService)
+    public AdminController(IAdminService adminService, IBookingService bookingService, ISeatService seatService, IStatsService statsService)
     {
         _adminService = adminService;
         _bookingService = bookingService;
         _seatService = seatService;
+        _statsService = statsService;
     }
 
     public IActionResult Login()
@@ -187,9 +189,10 @@ public class AdminController : BaseController
     }
 
     [AdminAuthorize]
-    public IActionResult Stats()
+    public async Task<IActionResult> Stats()
     {
-        return View();
+        var vm = await _statsService.GetTodayStatsAsync();
+        return View(vm);
     }
 
     [HttpPost]

@@ -1,6 +1,111 @@
+@model SeatBooking.Web.Models.ViewModels.AdminStatsViewModel
 @{
     ViewData["Title"] = "统计";
 }
 
 <h1>统计</h1>
-<p class="text-muted">此页面将在 Sprint 2 中实现。</p>
+<p class="text-muted">数据更新时间：@DateTime.Now.ToString("yyyy-MM-dd HH:mm")</p>
+
+<div class="row g-3 mb-4">
+    <div class="col-md-3">
+        <div class="card text-center">
+            <div class="card-body">
+                <h2 class="display-6 fw-bold text-primary">@Model.TodayTotal</h2>
+                <p class="text-muted mb-0">今日预约总数</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card text-center">
+            <div class="card-body">
+                <h2 class="display-6 fw-bold text-warning">@Model.TodayPending</h2>
+                <p class="text-muted mb-0">待使用</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card text-center">
+            <div class="card-body">
+                <h2 class="display-6 fw-bold text-success">@Model.TodayCompleted</h2>
+                <p class="text-muted mb-0">已结束</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card text-center">
+            <div class="card-body">
+                <h2 class="display-6 fw-bold text-secondary">@Model.TodayCancelled</h2>
+                <p class="text-muted mb-0">已取消</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row g-3 mb-4">
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-body">
+                <h5 class="card-title">座位利用率</h5>
+                <div class="d-flex align-items-center">
+                    <h2 class="display-6 fw-bold text-info me-3">@Model.UtilizationRate%</h2>
+                    <div class="progress flex-grow-1" style="height:20px;">
+                        <div class="progress-bar bg-info" style="width:@Model.UtilizationRate%">@Model.UtilizationRate%</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row g-3">
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-body">
+                <h5 class="card-title">区域预约分布</h5>
+                @if (!Model.AreaDistribution.Any())
+                {
+                    <p class="text-muted">暂无数据</p>
+                }
+                else
+                {
+                    <table class="table table-sm">
+                        <thead>
+                            <tr><th>区域</th><th>预约数</th></tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var item in Model.AreaDistribution)
+                            {
+                                <tr><td>@item.Area</td><td>@item.Count</td></tr>
+                            }
+                        </tbody>
+                    </table>
+                }
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-body">
+                <h5 class="card-title">时段预约分布</h5>
+                @if (!Model.TimeSlotDistribution.Any())
+                {
+                    <p class="text-muted">暂无数据</p>
+                }
+                else
+                {
+                    <table class="table table-sm">
+                        <thead>
+                            <tr><th>时段</th><th>预约数</th></tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var item in Model.TimeSlotDistribution)
+                            {
+                                <tr><td>@item.TimeSlot</td><td>@item.Count</td></tr>
+                            }
+                        </tbody>
+                    </table>
+                }
+            </div>
+        </div>
+    </div>
+</div>
