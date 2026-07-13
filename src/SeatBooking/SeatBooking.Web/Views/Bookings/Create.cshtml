@@ -1,0 +1,65 @@
+@model SeatBooking.Web.Models.ViewModels.BookingCreateViewModel
+@{
+    ViewData["Title"] = "提交预约";
+}
+
+<h1>提交预约</h1>
+
+<div class="card mb-4">
+    <div class="card-body">
+        <h5 class="card-title">@Model.SeatNumber</h5>
+        <p class="card-text">
+            <span class="badge bg-secondary">@Model.Area</span>
+            <span class="badge bg-success">空闲</span>
+        </p>
+        <p class="card-text text-muted">@Model.Description</p>
+    </div>
+</div>
+
+@if (!ViewData.ModelState.IsValid)
+{
+    <div class="alert alert-danger">
+        @foreach (var error in ViewData.ModelState.Values.SelectMany(v => v.Errors))
+        {
+            <p class="mb-0">@error.ErrorMessage</p>
+        }
+    </div>
+}
+
+<form method="post">
+    @Html.AntiForgeryToken()
+    <input type="hidden" asp-for="SeatId" />
+
+    <div class="mb-3">
+        <label asp-for="BookingDate" class="form-label">预约日期</label>
+        <input asp-for="BookingDate" class="form-control" type="date" min="@DateOnly.FromDateTime(DateTime.Today).ToString("yyyy-MM-dd")" />
+        <span asp-validation-for="BookingDate" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">选择时段</label>
+        <div class="d-flex flex-wrap gap-2">
+            @foreach (var slot in Model.TimeSlots)
+            {
+                <div class="form-check">
+                    <input class="form-check-input" type="radio" name="SelectedTimeSlot" id="slot_@slot.Key" value="@slot.Key"
+                           @(Model.SelectedTimeSlot == slot.Key ? "checked" : "") />
+                    <label class="form-check-label btn btn-outline-primary px-3 py-2" for="slot_@slot.Key" style="border-radius:0.375rem;">
+                        @slot.Label
+                    </label>
+                </div>
+            }
+        </div>
+        <span asp-validation-for="SelectedTimeSlot" class="text-danger"></span>
+    </div>
+
+    <button type="submit" class="btn btn-primary w-100 mt-3">提交预约</button>
+</form>
+
+<div class="mt-3">
+    <a asp-action="Detail" asp-controller="Seats" asp-route-id="@Model.SeatId" class="btn btn-outline-secondary">返回详情</a>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

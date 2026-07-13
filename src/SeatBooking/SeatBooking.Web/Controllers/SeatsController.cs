@@ -4,7 +4,7 @@ using SeatBooking.Web.Services;
 
 namespace SeatBooking.Web.Controllers;
 
-public class SeatsController : Controller
+public class SeatsController : BaseController
 {
     private readonly ISeatService _seatService;
 
