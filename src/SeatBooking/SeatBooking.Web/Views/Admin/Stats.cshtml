@@ -4,21 +4,33 @@
 }
 
 <h1>统计</h1>
-<p class="text-muted">数据更新时间：@DateTime.Now.ToString("yyyy-MM-dd HH:mm")</p>
+
+<form class="row g-2 mb-3" method="get">
+    <div class="col-12 col-sm-auto">
+        <input type="date" name="startDate" class="form-control" value="@Model.StartDate" />
+    </div>
+    <div class="col-12 col-sm-auto">
+        <input type="date" name="endDate" class="form-control" value="@Model.EndDate" />
+    </div>
+    <div class="col-12 col-sm-auto d-flex gap-1">
+        <button type="submit" class="btn btn-primary flex-fill">查询</button>
+        <a asp-action="Stats" class="btn btn-outline-secondary flex-fill">重置</a>
+    </div>
+</form>
 
 <div class="row g-3 mb-4">
     <div class="col-md-3">
         <div class="card text-center">
             <div class="card-body">
-                <h2 class="display-6 fw-bold text-primary">@Model.TodayTotal</h2>
-                <p class="text-muted mb-0">今日预约总数</p>
+                <h2 class="display-6 fw-bold text-primary">@Model.Total</h2>
+                <p class="text-muted mb-0">预约总数</p>
             </div>
         </div>
     </div>
     <div class="col-md-3">
         <div class="card text-center">
             <div class="card-body">
-                <h2 class="display-6 fw-bold text-warning">@Model.TodayPending</h2>
+                <h2 class="display-6 fw-bold text-warning">@Model.Pending</h2>
                 <p class="text-muted mb-0">待使用</p>
             </div>
         </div>
@@ -26,7 +38,7 @@
     <div class="col-md-3">
         <div class="card text-center">
             <div class="card-body">
-                <h2 class="display-6 fw-bold text-success">@Model.TodayCompleted</h2>
+                <h2 class="display-6 fw-bold text-success">@Model.Completed</h2>
                 <p class="text-muted mb-0">已结束</p>
             </div>
         </div>
@@ -34,7 +46,7 @@
     <div class="col-md-3">
         <div class="card text-center">
             <div class="card-body">
-                <h2 class="display-6 fw-bold text-secondary">@Model.TodayCancelled</h2>
+                <h2 class="display-6 fw-bold text-secondary">@Model.Cancelled</h2>
                 <p class="text-muted mb-0">已取消</p>
             </div>
         </div>
@@ -68,17 +80,7 @@
                 }
                 else
                 {
-                    <table class="table table-sm">
-                        <thead>
-                            <tr><th>区域</th><th>预约数</th></tr>
-                        </thead>
-                        <tbody>
-                            @foreach (var item in Model.AreaDistribution)
-                            {
-                                <tr><td>@item.Area</td><td>@item.Count</td></tr>
-                            }
-                        </tbody>
-                    </table>
+                    <canvas id="areaChart" height="200"></canvas>
                 }
             </div>
         </div>
@@ -93,19 +95,68 @@
                 }
                 else
                 {
-                    <table class="table table-sm">
-                        <thead>
-                            <tr><th>时段</th><th>预约数</th></tr>
-                        </thead>
-                        <tbody>
-                            @foreach (var item in Model.TimeSlotDistribution)
-                            {
-                                <tr><td>@item.TimeSlot</td><td>@item.Count</td></tr>
-                            }
-                        </tbody>
-                    </table>
+                    <canvas id="timeSlotChart" height="200"></canvas>
                 }
             </div>
         </div>
     </div>
 </div>
+
+@if (Model.AreaDistribution.Any() || Model.TimeSlotDistribution.Any())
+{
+    <script>
+        const colors = ['#0D6EFD', '#198754', '#FFC107', '#DC3545', '#6F42C1', '#FD7E14', '#20C997', '#E83E8C'];
+
+        @if (Model.AreaDistribution.Any())
+        {
+            <text>
+                new Chart(document.getElementById('areaChart'), {
+                    type: 'bar',
+                    data: {
+                        labels: [@Html.Raw(string.Join(",", Model.AreaDistribution.Select(a => $"'{a.Area}'")))],
+                        datasets: [{
+                            label: '预约数',
+                            data: [@string.Join(",", Model.AreaDistribution.Select(a => a.Count))],
+                            backgroundColor: colors.slice(0, @Model.AreaDistribution.Count())
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        animation: { duration: 600 },
+                        plugins: {
+                            legend: { display: false },
+                            tooltip: { callbacks: { label: function(ctx) { return ctx.parsed.y + ' 次预约'; } } }
+                        },
+                        scales: {
+                            y: { beginAtZero: true, ticks: { stepSize: 1, callback: function(v) { return v + ''; } } }
+                        }
+                    }
+                });
+            </text>
+        }
+
+        @if (Model.TimeSlotDistribution.Any())
+        {
+            <text>
+                new Chart(document.getElementById('timeSlotChart'), {
+                    type: 'doughnut',
+                    data: {
+                        labels: [@Html.Raw(string.Join(",", Model.TimeSlotDistribution.Select(t => $"'{t.TimeSlot}'")))],
+                        datasets: [{
+                            data: [@string.Join(",", Model.TimeSlotDistribution.Select(t => t.Count))],
+                            backgroundColor: colors.slice(0, @Model.TimeSlotDistribution.Count())
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        animation: { duration: 600 },
+                        plugins: {
+                            legend: { position: 'bottom' },
+                            tooltip: { callbacks: { label: function(ctx) { return ctx.parsed + ' 次 (' + ((ctx.parsed / ctx.dataset.data.reduce(function(a,b){return a+b},0)) * 100).toFixed(1) + '%)'; } } }
+                        }
+                    }
+                });
+            </text>
+        }
+    </script>
+}

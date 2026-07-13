@@ -1,0 +1,102 @@
+@model SeatBooking.Web.Services.LogListResult
+@{
+    ViewData["Title"] = "操作日志";
+}
+
+<h1>操作日志</h1>
+
+<form class="row g-2 mb-3" method="get">
+    <div class="col-12 col-sm-auto">
+        <input type="date" name="startDate" class="form-control" value="@Model.StartDate" />
+    </div>
+    <div class="col-12 col-sm-auto">
+        <input type="date" name="endDate" class="form-control" value="@Model.EndDate" />
+    </div>
+    <div class="col-12 col-sm-auto">
+        <select name="actionFilter" class="form-select">
+            <option value="">全部操作</option>
+            @foreach (var a in Model.DistinctActions)
+            {
+                <option value="@a" selected="@(Model.ActionFilter == a)">@a</option>
+            }
+        </select>
+    </div>
+    <div class="col-12 col-sm-auto">
+        <input name="adminFilter" class="form-control" placeholder="管理员" value="@Model.AdminFilter" />
+    </div>
+    <div class="col-12 col-sm-auto d-flex gap-1">
+        <button type="submit" class="btn btn-primary flex-fill">筛选</button>
+        <a asp-action="Logs" class="btn btn-outline-secondary flex-fill">重置</a>
+    </div>
+</form>
+
+@if (!Model.Items.Any())
+{
+    <div class="text-center py-5">
+        <p class="text-muted">暂无操作记录</p>
+    </div>
+}
+else
+{
+    <div class="table-responsive">
+        <table class="table table-hover table-sm">
+            <thead>
+                <tr>
+                    <th>时间</th>
+                    <th>管理员</th>
+                    <th>操作</th>
+                    <th>对象</th>
+                    <th>详情</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var log in Model.Items)
+                {
+                    <tr>
+                        <td class="text-nowrap">@log.CreatedAtDisplay</td>
+                        <td>@log.AdminName</td>
+                        <td>@log.Action</td>
+                        <td>@(log.TargetType != null ? $"{log.TargetType}#{log.TargetId}" : "-")</td>
+                        <td>@(log.Detail ?? "-")</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+
+    <nav>
+        <ul class="pagination pagination-sm justify-content-center">
+            @functions {
+                Dictionary<string, string> PageRoute(int page)
+                {
+                    var d = new Dictionary<string, string>();
+                    if (!string.IsNullOrEmpty(Model.ActionFilter)) d["actionFilter"] = Model.ActionFilter;
+                    if (!string.IsNullOrEmpty(Model.AdminFilter)) d["adminFilter"] = Model.AdminFilter;
+                    if (!string.IsNullOrEmpty(Model.StartDate)) d["startDate"] = Model.StartDate;
+                    if (!string.IsNullOrEmpty(Model.EndDate)) d["endDate"] = Model.EndDate;
+                    d["page"] = page.ToString();
+                    return d;
+                }
+            }
+            @if (Model.Page > 1)
+            {
+                <li class="page-item">
+                    <a class="page-link" asp-action="Logs" asp-all-route-data="@PageRoute(Model.Page - 1)">上一页</a>
+                </li>
+            }
+            @for (int i = Math.Max(1, Model.Page - 2); i <= Math.Min(Model.TotalPages, Model.Page + 2); i++)
+            {
+                <li class="page-item @(i == Model.Page ? "active" : "")">
+                    <a class="page-link" asp-action="Logs" asp-all-route-data="@PageRoute(i)">@i</a>
+                </li>
+            }
+            @if (Model.Page < Model.TotalPages)
+            {
+                <li class="page-item">
+                    <a class="page-link" asp-action="Logs" asp-all-route-data="@PageRoute(Model.Page + 1)">下一页</a>
+                </li>
+            }
+        </ul>
+    </nav>
+    <p class="text-muted text-center small">共 @Model.TotalCount 条记录，第 @Model.Page / @Model.TotalPages 页</p>
+}

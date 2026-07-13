@@ -7,20 +7,24 @@ using SeatBooking.Web.Services;
 
 namespace SeatBooking.Web.Controllers;
 
-public class AdminController : BaseController
+public class AdminController : Controller
 {
     private readonly IAdminService _adminService;
     private readonly IBookingService _bookingService;
     private readonly ISeatService _seatService;
     private readonly IStatsService _statsService;
+    private readonly IOperationLogService _logService;
 
-    public AdminController(IAdminService adminService, IBookingService bookingService, ISeatService seatService, IStatsService statsService)
+    public AdminController(IAdminService adminService, IBookingService bookingService, ISeatService seatService, IStatsService statsService, IOperationLogService logService)
     {
         _adminService = adminService;
         _bookingService = bookingService;
         _seatService = seatService;
         _statsService = statsService;
+        _logService = logService;
     }
+
+    private string AdminName => HttpContext.Session.GetString("AdminName") ?? "unknown";
 
     public IActionResult Login()
     {
@@ -45,6 +49,7 @@ public class AdminController : BaseController
 
         HttpContext.Session.SetString("IsAdminLoggedIn", "true");
         HttpContext.Session.SetString("AdminName", model.Username);
+        await _logService.LogAsync(model.Username, "登录");
         return RedirectToAction("Bookings");
     }
 
@@ -77,7 +82,10 @@ public class AdminController : BaseController
         if (!result.Success)
             TempData["Error"] = result.ErrorMessage;
         else
+        {
             TempData["Success"] = "预约已结束";
+            await _logService.LogAsync(AdminName, "结束预约", "Booking", id, $"预约 #{id} 已结束");
+        }
 
         return RedirectToAction("Bookings");
     }
@@ -128,7 +136,10 @@ public class AdminController : BaseController
         if (!result.Success)
             TempData["Error"] = result.ErrorMessage;
         else
+        {
             TempData["Success"] = "座位已新增";
+            await _logService.LogAsync(AdminName, "新增座位", "Seat", null, $"{model.SeatNumber} ({model.Area})");
+        }
 
         return RedirectToAction("Seats");
     }
@@ -155,7 +166,10 @@ public class AdminController : BaseController
         if (!result.Success)
             TempData["Error"] = result.ErrorMessage;
         else
+        {
             TempData["Success"] = "座位已更新";
+            await _logService.LogAsync(AdminName, "编辑座位", "Seat", id, $"{model.SeatNumber} ({model.Area})");
+        }
 
         return RedirectToAction("Seats");
     }
@@ -169,7 +183,10 @@ public class AdminController : BaseController
         if (!result.Success)
             TempData["Error"] = result.ErrorMessage;
         else
+        {
             TempData["Success"] = "座位已停用";
+            await _logService.LogAsync(AdminName, "停用座位", "Seat", id);
+        }
 
         return RedirectToAction("Seats");
     }
@@ -183,22 +200,37 @@ public class AdminController : BaseController
         if (!result.Success)
             TempData["Error"] = result.ErrorMessage;
         else
+        {
             TempData["Success"] = "维护状态已切换";
+            await _logService.LogAsync(AdminName, "切换维护状态", "Seat", id);
+        }
 
         return RedirectToAction("Seats");
     }
 
     [AdminAuthorize]
-    public async Task<IActionResult> Stats()
+    public async Task<IActionResult> Stats(string? startDate, string? endDate)
     {
-        var vm = await _statsService.GetTodayStatsAsync();
+        DateOnly? start = null, end = null;
+        if (!string.IsNullOrEmpty(startDate) && DateOnly.TryParse(startDate, out var s)) start = s;
+        if (!string.IsNullOrEmpty(endDate) && DateOnly.TryParse(endDate, out var e)) end = e;
+
+        var vm = await _statsService.GetStatsAsync(start, end);
         return View(vm);
+    }
+
+    [AdminAuthorize]
+    public async Task<IActionResult> Logs(string? actionFilter, string? adminFilter, string? startDate, string? endDate, int page = 1)
+    {
+        var result = await _logService.GetLogsAsync(actionFilter, adminFilter, startDate, endDate, page, 50);
+        return View(result);
     }
 
     [HttpPost]
     public IActionResult Logout()
     {
-        HttpContext.Session.Clear();
+        HttpContext.Session.Remove("IsAdminLoggedIn");
+        HttpContext.Session.Remove("AdminName");
         return RedirectToAction("Login");
     }
 }

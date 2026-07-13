@@ -6,16 +6,6 @@
 <h1>我的预约</h1>
 <p>当前用户：<strong>@Model.CurrentUserName</strong></p>
 
-@if (TempData["Success"] != null)
-{
-    <div class="alert alert-success">@TempData["Success"]</div>
-}
-
-@if (TempData["Error"] != null)
-{
-    <div class="alert alert-danger">@TempData["Error"]</div>
-}
-
 @if (!Model.Bookings.Any())
 {
     <div class="text-center py-5">
@@ -34,7 +24,7 @@ else
                         <h5 class="card-title">@booking.SeatNumber</h5>
                         <p class="card-text">
                             <span class="badge bg-secondary">@booking.Area</span>
-                            <span class="badge @(booking.StatusValue == 0 ? "bg-primary" : "bg-secondary")">
+                            <span class="badge @(booking.StatusValue == 0 ? "bg-primary" : booking.StatusValue == 1 ? "bg-success" : "bg-secondary")">
                                 @booking.StatusText
                             </span>
                         </p>
@@ -45,7 +35,7 @@ else
                         @if (booking.StatusValue == 0)
                         {
                             <form method="post" asp-action="Cancel" asp-route-id="@booking.Id"
-                                  onsubmit="return confirm('确定要取消这个预约吗？');">
+                                  data-confirm-message="确定要取消这个预约吗？">
                                 @Html.AntiForgeryToken()
                                 <button type="submit" class="btn btn-danger btn-sm">取消预约</button>
                             </form>

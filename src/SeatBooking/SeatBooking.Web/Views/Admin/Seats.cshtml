@@ -5,15 +5,6 @@
 
 <h1>座位管理</h1>
 
-@if (TempData["Success"] != null)
-{
-    <div class="alert alert-success">@TempData["Success"]</div>
-}
-@if (TempData["Error"] != null)
-{
-    <div class="alert alert-danger">@TempData["Error"]</div>
-}
-
 <button type="button" class="btn btn-primary mb-3" data-bs-toggle="modal" data-bs-target="#createModal">新增座位</button>
 
 @if (!Model.Seats.Any())
@@ -24,7 +15,7 @@
 }
 else
 {
-    <div class="table-responsive">
+    <div class="d-none d-md-block table-responsive">
         <table class="table table-hover">
             <thead>
                 <tr>
@@ -69,7 +60,7 @@ else
                                 @if (s.CanDelete)
                                 {
                                     <form method="post" asp-action="DeleteSeat" asp-route-id="@s.Id" style="display:inline;"
-                                          onsubmit="return confirm('确定停用该座位？');">
+                                          data-confirm-message="确定停用该座位？">
                                         @Html.AntiForgeryToken()
                                         <button type="submit" class="btn btn-outline-danger btn-sm">停用</button>
                                     </form>
@@ -117,6 +108,56 @@ else
                 }
             </tbody>
         </table>
+    </div>
+    <div class="d-md-none">
+        @foreach (var s in Model.Seats)
+        {
+            <div class="card mb-2 @(!s.IsActive ? "opacity-50" : "")">
+                <div class="card-body py-2">
+                    <div class="d-flex justify-content-between align-items-start">
+                        <div>
+                            <strong>@s.SeatNumber</strong>
+                            <br />
+                            <span class="text-muted small">@s.Area</span>
+                            @if (!string.IsNullOrEmpty(s.Description))
+                            {
+                                <br /><span class="text-muted small">@s.Description</span>
+                            }
+                        </div>
+                        <span class="badge @(s.StatusValue == 0 && s.IsActive ? "bg-success"
+                            : s.StatusValue == 1 && s.IsActive ? "bg-warning text-dark"
+                            : s.StatusValue == 2 && s.IsActive ? "bg-danger"
+                            : "bg-secondary")">
+                            @s.StatusText
+                        </span>
+                    </div>
+                    @if (s.IsActive)
+                    {
+                        <div class="mt-2 d-flex gap-1">
+                            <button type="button" class="btn btn-outline-primary btn-sm flex-fill" data-bs-toggle="modal"
+                                    data-bs-target="#editModal-@s.Id">编辑</button>
+                            @if (s.CanToggleMaintenance)
+                            {
+                                <form method="post" asp-action="ToggleMaintenance" asp-route-id="@s.Id" style="display:inline;" class="flex-fill">
+                                    @Html.AntiForgeryToken()
+                                    <button type="submit" class="btn btn-outline-warning btn-sm w-100">
+                                        @(s.StatusValue == 2 ? "恢复" : "维护")
+                                    </button>
+                                </form>
+                            }
+                            @if (s.CanDelete)
+                            {
+                                <form method="post" asp-action="DeleteSeat" asp-route-id="@s.Id" style="display:inline;" class="flex-fill"
+                                      data-confirm-message="确定停用该座位？">
+                                    @Html.AntiForgeryToken()
+                                    <button type="submit" class="btn btn-outline-danger btn-sm w-100">停用</button>
+                                </form>
+                            }
+                        </div>
+                    }
+                </div>
+            </div>
+        }
     </div>
 }
 

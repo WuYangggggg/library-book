@@ -4,5 +4,5 @@ namespace SeatBooking.Web.Services;
 
 public interface IStatsService
 {
-    Task<AdminStatsViewModel> GetTodayStatsAsync();
+    Task<AdminStatsViewModel> GetStatsAsync(DateOnly? startDate, DateOnly? endDate);
 }

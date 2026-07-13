@@ -46,6 +46,8 @@
             document.getElementById('selectedUserName').value = option.getAttribute('data-name');
         });
     </script>
+    @await Html.PartialAsync("_ToastNotifications")
+    @await Html.PartialAsync("_ConfirmModal")
     @await RenderSectionAsync("Scripts", required: false)
 </body>
 </html>

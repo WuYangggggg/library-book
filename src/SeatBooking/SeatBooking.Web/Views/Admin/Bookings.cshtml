@@ -5,20 +5,11 @@
 
 <h1>预约管理</h1>
 
-@if (TempData["Success"] != null)
-{
-    <div class="alert alert-success">@TempData["Success"]</div>
-}
-@if (TempData["Error"] != null)
-{
-    <div class="alert alert-danger">@TempData["Error"]</div>
-}
-
 <form class="row g-2 mb-3" method="get">
-    <div class="col-auto">
+    <div class="col-12 col-sm-auto">
         <input type="date" name="date" class="form-control" value="@Model.DateFilter" />
     </div>
-    <div class="col-auto">
+    <div class="col-12 col-sm-auto">
         <select name="status" class="form-select">
             <option value="">全部状态</option>
             <option value="0" selected="@(Model.StatusFilter == 0)">待使用</option>
@@ -26,7 +17,7 @@
             <option value="2" selected="@(Model.StatusFilter == 2)">已取消</option>
         </select>
     </div>
-    <div class="col-auto">
+    <div class="col-12 col-sm-auto">
         <select name="area" class="form-select">
             <option value="">全部区域</option>
             @foreach (var a in Model.Areas)
@@ -35,9 +26,9 @@
             }
         </select>
     </div>
-    <div class="col-auto">
-        <button type="submit" class="btn btn-primary">筛选</button>
-        <a asp-action="Bookings" class="btn btn-outline-secondary">重置</a>
+    <div class="col-12 col-sm-auto d-flex gap-1">
+        <button type="submit" class="btn btn-primary flex-fill">筛选</button>
+        <a asp-action="Bookings" class="btn btn-outline-secondary flex-fill">重置</a>
     </div>
 </form>
 
@@ -49,7 +40,7 @@
 }
 else
 {
-    <div class="table-responsive">
+    <div class="d-none d-md-block table-responsive">
         <table class="table table-hover">
             <thead>
                 <tr>
@@ -72,12 +63,13 @@ else
                         <td>@b.DateDisplay</td>
                         <td>@b.TimeDisplay</td>
                         <td>
-                            <span class="badge @(b.StatusValue == 0 ? "bg-primary" : "bg-secondary")">@b.StatusText</span>
+                            <span class="badge @(b.StatusValue == 0 ? "bg-primary" : b.StatusValue == 1 ? "bg-success" : "bg-secondary")">@b.StatusText</span>
                         </td>
                         <td>
                             @if (b.StatusValue == 0)
                             {
-                                <form method="post" asp-action="EndBooking" asp-route-id="@b.Id" style="display:inline;">
+                                <form method="post" asp-action="EndBooking" asp-route-id="@b.Id" style="display:inline;"
+                                      data-confirm-message="确定结束该预约吗？">
                                     @Html.AntiForgeryToken()
                                     <button type="submit" class="btn btn-success btn-sm">结束</button>
                                 </form>
@@ -87,5 +79,31 @@ else
                 }
             </tbody>
         </table>
+    </div>
+    <div class="d-md-none">
+        @foreach (var b in Model.Bookings)
+        {
+            <div class="card mb-2">
+                <div class="card-body py-2">
+                    <div class="d-flex justify-content-between align-items-start">
+                        <div>
+                            <strong>@b.UserName</strong> — @b.SeatNumber
+                            <br />
+                            <span class="text-muted small">@b.Area</span>
+                        </div>
+                        <span class="badge @(b.StatusValue == 0 ? "bg-primary" : b.StatusValue == 1 ? "bg-success" : "bg-secondary")">@b.StatusText</span>
+                    </div>
+                    <div class="text-muted small mt-1">@b.DateDisplay @b.TimeDisplay</div>
+                    @if (b.StatusValue == 0)
+                    {
+                        <form method="post" asp-action="EndBooking" asp-route-id="@b.Id" class="mt-2"
+                              data-confirm-message="确定结束该预约吗？">
+                            @Html.AntiForgeryToken()
+                            <button type="submit" class="btn btn-success btn-sm w-100">结束</button>
+                        </form>
+                    }
+                </div>
+            </div>
+        }
     </div>
 }

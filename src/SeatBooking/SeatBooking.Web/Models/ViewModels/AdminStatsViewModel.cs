@@ -2,13 +2,15 @@ namespace SeatBooking.Web.Models.ViewModels;
 
 public class AdminStatsViewModel
 {
-    public int TodayTotal { get; set; }
-    public int TodayPending { get; set; }
-    public int TodayCompleted { get; set; }
-    public int TodayCancelled { get; set; }
+    public int Total { get; set; }
+    public int Pending { get; set; }
+    public int Completed { get; set; }
+    public int Cancelled { get; set; }
     public double UtilizationRate { get; set; }
     public List<AreaDistributionItem> AreaDistribution { get; set; } = new();
     public List<TimeSlotDistributionItem> TimeSlotDistribution { get; set; } = new();
+    public string? StartDate { get; set; }
+    public string? EndDate { get; set; }
 }
 
 public class AreaDistributionItem

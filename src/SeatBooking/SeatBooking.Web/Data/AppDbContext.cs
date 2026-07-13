@@ -12,6 +12,7 @@ public class AppDbContext : DbContext
     public DbSet<Seat> Seats => Set<Seat>();
     public DbSet<Booking> Bookings => Set<Booking>();
     public DbSet<Admin> Admins => Set<Admin>();
+    public DbSet<OperationLog> OperationLogs => Set<OperationLog>();
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
@@ -52,6 +53,11 @@ public class AppDbContext : DbContext
         modelBuilder.Entity<Admin>(e =>
         {
             e.HasIndex(a => a.Username).IsUnique();
+        });
+
+        modelBuilder.Entity<OperationLog>(e =>
+        {
+            e.HasIndex(o => o.CreatedAt);
         });
     }
 }
