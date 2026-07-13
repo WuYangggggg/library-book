@@ -24,19 +24,13 @@
 ```
 library-book/
 ├── README.md
-├── docs/                        ← 项目文档 (12 份)
-│   ├── 01-项目立项单.md
-│   ├── 02-需求分析与MVP确认.md
-│   ├── 03-PRD-Lite.md
-│   ├── 04-页面树与业务流程.md
-│   ├── 05-页面卡与UI规范.md
-│   ├── 06-静态原型与原型评审.md
-│   ├── 07-系统设计说明.md
-│   ├── 08-数据库设计.md
-│   ├── 09-关键链路详细设计.md
-│   ├── 10-开发准备与Sprint0.md
-│   ├── 11-开发前一致性总审计.md
-│   ├── 12-脚手架与Sprint0记录.md
+├── docs/                        ← 项目文档（31 份 .md，含审计报告）
+│   ├── 01~10                ← 设计阶段文档（各 1 份主文档 + 1 份审计）
+│   ├── 11-开发前一致性总审计.md  + 复核
+│   ├── 12-脚手架与Sprint0记录.md + 审计
+│   ├── 13-用户端主链路开发记录.md + 审计
+│   ├── 14-管理端全部功能.md       + 审计
+│   ├── 15-集成打磨与演示准备.md    + 审计
 │   └── 项目任务板与迭代记录.md
 ├── prototype/                   ← 静态原型（开发参考）
 │   └── static-v1/ (9 个页面 + CSS)
@@ -44,12 +38,13 @@ library-book/
 │   └── SeatBooking/
 │       ├── SeatBooking.sln
 │       └── SeatBooking.Web/
-│           ├── Controllers/     ← Home, Seats, Admin（Bookings 待 Sprint 1）
+│           ├── Controllers/     ← Home, Seats, Bookings, Admin
 │           ├── Models/
 │           │   ├── Entities/    ← User, Seat, Booking, Admin
-│           │   ├── ViewModels/  ← Home, SeatList, AdminLogin
+│           │   ├── ViewModels/  ← Home, SeatList, BookingCreate, MyBookings, AdminLogin, AdminBookings, AdminSeats, AdminStats, SeatEdit
 │           │   └── Enums/       ← SeatStatus, BookingStatus
-│           ├── Services/        ← IUser/ISeat/IAdmin 接口+实现
+│           ├── Services/        ← IUser/ISeat/IAdmin/IBooking/IStats 接口+实现
+│           ├── Filters/         ← AdminAuthorizeAttribute
 │           ├── Data/
 │           │   ├── AppDbContext.cs
 │           │   └── SeedData.cs
@@ -107,10 +102,10 @@ dotnet run
 - ✅ 关键链路详细设计 — docs/09
 - ✅ 开发准备与 Sprint 0 规划 — docs/10
 - ✅ 开发前一致性审计 — docs/11 (47 项检查，含 4 项 P0 修复)
-- ✅ Sprint 0（脚手架完成）— docs/12
-- ✅ **Sprint 1（用户端核心功能 — 完成率 100%）** — docs/13
-- ✅ **Sprint 2（管理端全部功能 — 完成率 100%）**
-- ✅ **Sprint 3（集成打磨 — 完成率 100%）**
+- ✅ Sprint 0 审计放行 — docs/12-审计
+- ✅ Sprint 1 实现 + 审计放行 — docs/13 + docs/13-审计
+- ✅ Sprint 2 实现 + 审计放行 — docs/14 + docs/14-审计
+- ✅ Sprint 3 实现 + 审计放行 — docs/15 + docs/15-审计
 
 ## 已实现范围
 

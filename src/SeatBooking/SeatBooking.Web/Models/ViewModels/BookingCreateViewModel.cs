@@ -7,7 +7,7 @@ public class BookingCreateViewModel
     public int SeatId { get; set; }
     public string SeatNumber { get; set; } = string.Empty;
     public string Area { get; set; } = string.Empty;
-    public string Description { get; set; } = string.Empty;
+    public string? Description { get; set; }
     public int SeatStatus { get; set; }
 
     [Required(ErrorMessage = "请选择预约日期")]
