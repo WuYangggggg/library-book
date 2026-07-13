@@ -1,0 +1,58 @@
+@model SeatBooking.Web.Models.ViewModels.SeatListViewModel
+@using SeatBooking.Web.Models.Enums
+@{
+    ViewData["Title"] = "座位列表";
+}
+
+<h1>座位列表</h1>
+
+<p>当前用户：<strong>@ViewContext.HttpContext.Session.GetString("CurrentUserName")</strong></p>
+
+<ul class="nav nav-pills mb-3">
+    <li class="nav-item">
+        <a class="nav-link @(Model.SelectedArea == null ? "active" : "")" asp-action="Index">全部区域</a>
+    </li>
+    @foreach (var area in Model.Areas)
+    {
+        <li class="nav-item">
+            <a class="nav-link @(Model.SelectedArea == area ? "active" : "")" asp-action="Index" asp-route-area="@area">@area</a>
+        </li>
+    }
+</ul>
+
+@if (!Model.Seats.Any())
+{
+    <div class="alert alert-info">该区域暂无可用座位。</div>
+}
+else
+{
+    <div class="row row-cols-1 row-cols-md-3 g-3">
+        @foreach (var seat in Model.Seats)
+        {
+            <div class="col">
+                <div class="card h-100">
+                    <div class="card-body">
+                        <h5 class="card-title">@seat.SeatNumber</h5>
+                        <p class="card-text">
+                            <span class="badge bg-secondary">@seat.Area</span>
+                            @switch (seat.Status)
+                            {
+                                case SeatStatus.Available:
+                                    <span class="badge bg-success">空闲</span>
+                                    break;
+                                case SeatStatus.Booked:
+                                    <span class="badge bg-warning text-dark">已预约</span>
+                                    break;
+                                case SeatStatus.Maintenance:
+                                    <span class="badge bg-danger">维护中</span>
+                                    break;
+                            }
+                        </p>
+                        <p class="card-text text-muted">@seat.Description</p>
+                        <a asp-action="Detail" asp-route-id="@seat.Id" class="btn btn-outline-primary btn-sm">查看详情</a>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+}

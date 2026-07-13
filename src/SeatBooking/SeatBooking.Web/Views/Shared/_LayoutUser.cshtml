@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - 座位预约</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="~/css/site.css" rel="stylesheet" />
+</head>
+<body>
+    <nav class="navbar navbar-expand-sm navbar-dark" style="background-color: #0D6EFD;">
+        <div class="container">
+            <a class="navbar-brand" href="/">📚 座位预约</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item"><a class="nav-link" href="/">首页</a></li>
+                    <li class="nav-item"><a class="nav-link" href="/Seats">座位列表</a></li>
+                    <li class="nav-item"><a class="nav-link" href="/MyBookings">我的预约</a></li>
+                </ul>
+                <form class="d-flex align-items-center" method="post" action="/Home/SwitchUser">
+                    <span class="text-white me-2">当前用户：</span>
+                    <select name="userId" class="form-select form-select-sm me-2" style="width:auto;">
+                        @foreach (var user in ViewBag.Users as List<SeatBooking.Web.Models.Entities.User> ?? new())
+                        {
+                            <option value="@user.Id" data-name="@user.DisplayName">@user.DisplayName</option>
+                        }
+                    </select>
+                    <input type="hidden" name="userName" id="selectedUserName" />
+                    <button type="submit" class="btn btn-light btn-sm">切换</button>
+                </form>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container mt-3 mb-5">
+        @RenderBody()
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        document.querySelector('select[name="userId"]')?.addEventListener('change', function() {
+            var option = this.options[this.selectedIndex];
+            document.getElementById('selectedUserName').value = option.getAttribute('data-name');
+        });
+    </script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

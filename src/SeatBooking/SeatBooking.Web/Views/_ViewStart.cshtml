@@ -1,0 +1,17 @@
+﻿@{
+    var controller = ViewContext.RouteData.Values["controller"]?.ToString();
+    var action = ViewContext.RouteData.Values["action"]?.ToString();
+
+    if (controller == "Admin" && action == "Login" && !(ViewContext.HttpContext.Session.GetString("IsAdminLoggedIn") == "true"))
+    {
+        Layout = "_LayoutAdmin.Slim";
+    }
+    else if (controller == "Admin")
+    {
+        Layout = "_LayoutAdmin";
+    }
+    else
+    {
+        Layout = "_LayoutUser";
+    }
+}

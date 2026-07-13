@@ -1,0 +1,29 @@
+﻿@model SeatBooking.Web.Models.ViewModels.HomeViewModel
+@{
+    ViewData["Title"] = "首页";
+}
+
+<div class="text-center mb-4">
+    <h1>欢迎使用座位预约系统</h1>
+    <p class="lead">当前用户：<strong>@Model.CurrentUserName</strong></p>
+    <p>请从下方选择体验用户，或直接进入<a asp-controller="Seats" asp-action="Index">座位列表</a>开始预约。</p>
+</div>
+
+<div class="row row-cols-1 row-cols-md-4 g-3">
+    @foreach (var user in Model.Users)
+    {
+        <div class="col">
+            <div class="card h-100 text-center">
+                <div class="card-body">
+                    <h5 class="card-title">@user.DisplayName</h5>
+                    <p class="card-text text-muted">@user.Name</p>
+                    <form method="post" action="/Home/SwitchUser">
+                        <input type="hidden" name="userId" value="@user.Id" />
+                        <input type="hidden" name="userName" value="@user.DisplayName" />
+                        <button type="submit" class="btn btn-primary">以该身份进入</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    }
+</div>
