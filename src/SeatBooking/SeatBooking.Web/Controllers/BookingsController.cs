@@ -119,6 +119,24 @@ public class BookingsController : BaseController
         return RedirectToAction("MyBookings");
     }
 
+    [HttpPost]
+    [ValidateAntiForgeryToken]
+    public async Task<IActionResult> Cancel(int id)
+    {
+        var userId = HttpContext.Session.GetInt32("CurrentUserId");
+        if (userId == null)
+            return RedirectToAction("Index", "Home");
+
+        var result = await _bookingService.CancelBookingAsync(userId.Value, id);
+
+        if (!result.Success)
+            TempData["Error"] = result.ErrorMessage;
+        else
+            TempData["Success"] = "预约已取消";
+
+        return RedirectToAction("MyBookings");
+    }
+
     public async Task<IActionResult> MyBookings()
     {
         var userId = HttpContext.Session.GetInt32("CurrentUserId");

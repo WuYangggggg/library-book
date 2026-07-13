@@ -6,6 +6,7 @@ public interface IBookingService
 {
     Task<BookingResult> CreateBookingAsync(int userId, int seatId, DateOnly bookingDate, string timeSlot);
     Task<List<MyBookingItem>> GetMyBookingsAsync(int userId);
+    Task<BookingResult> CancelBookingAsync(int userId, int bookingId);
 }
 
 public class BookingResult

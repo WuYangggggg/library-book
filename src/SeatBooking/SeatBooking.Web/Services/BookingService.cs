@@ -101,6 +101,38 @@ public class BookingService : IBookingService
         }
     }
 
+    public async Task<BookingResult> CancelBookingAsync(int userId, int bookingId)
+    {
+        var booking = await _context.Bookings
+            .Include(b => b.Seat)
+            .FirstOrDefaultAsync(b => b.Id == bookingId);
+
+        if (booking == null)
+            return new BookingResult { Success = false, ErrorMessage = "预约不存在" };
+
+        if (booking.UserId != userId)
+            return new BookingResult { Success = false, ErrorMessage = "无法操作他人的预约" };
+
+        if (booking.Status != BookingStatus.Pending)
+            return new BookingResult { Success = false, ErrorMessage = "该预约已无法取消" };
+
+        using var transaction = await _context.Database.BeginTransactionAsync();
+        try
+        {
+            booking.Status = BookingStatus.Cancelled;
+            booking.Seat.Status = SeatStatus.Available;
+            await _context.SaveChangesAsync();
+            await transaction.CommitAsync();
+
+            return new BookingResult { Success = true };
+        }
+        catch
+        {
+            await transaction.RollbackAsync();
+            throw;
+        }
+    }
+
     public async Task<List<MyBookingItem>> GetMyBookingsAsync(int userId)
     {
         return await _context.Bookings
