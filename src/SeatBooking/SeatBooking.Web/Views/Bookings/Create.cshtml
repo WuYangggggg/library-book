@@ -41,13 +41,12 @@
         <div class="d-flex flex-wrap gap-2">
             @foreach (var slot in Model.TimeSlots)
             {
-                <div class="form-check">
-                    <input class="form-check-input" type="radio" name="SelectedTimeSlot" id="slot_@slot.Key" value="@slot.Key"
-                           @(Model.SelectedTimeSlot == slot.Key ? "checked" : "") />
-                    <label class="form-check-label btn btn-outline-primary px-3 py-2" for="slot_@slot.Key" style="border-radius:0.375rem;">
-                        @slot.Label
-                    </label>
-                </div>
+                <input type="radio" class="btn-check" name="SelectedTimeSlot" id="slot_@slot.Key" value="@slot.Key"
+                       @(Model.SelectedTimeSlot == slot.Key ? "checked" : "")
+                       autocomplete="off" />
+                <label class="btn btn-outline-primary px-3 py-2" for="slot_@slot.Key">
+                    @slot.Label
+                </label>
             }
         </div>
         <span asp-validation-for="SelectedTimeSlot" class="text-danger"></span>

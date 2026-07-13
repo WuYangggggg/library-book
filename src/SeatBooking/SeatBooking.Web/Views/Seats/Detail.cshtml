@@ -30,5 +30,9 @@
 </div>
 
 <div class="mt-3">
+    @if (Model.Status == SeatStatus.Available && Model.IsActive)
+    {
+        <a asp-controller="Bookings" asp-action="Create" asp-route-seatId="@Model.Id" class="btn btn-primary">预约该座位</a>
+    }
     <a asp-action="Index" class="btn btn-secondary">返回列表</a>
 </div>

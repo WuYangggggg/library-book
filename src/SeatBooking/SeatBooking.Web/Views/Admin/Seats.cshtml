@@ -95,7 +95,11 @@ else
                                         </div>
                                         <div class="mb-3">
                                             <label class="form-label">区域</label>
-                                            <input name="Area" class="form-control" value="@s.Area" required />
+                                            <select name="Area" class="form-select" required>
+                                                <option value="二楼自习区" selected="@(s.Area == "二楼自习区")">二楼自习区</option>
+                                                <option value="三楼阅览区" selected="@(s.Area == "三楼阅览区")">三楼阅览区</option>
+                                                <option value="四楼电脑区" selected="@(s.Area == "四楼电脑区")">四楼电脑区</option>
+                                            </select>
                                         </div>
                                         <div class="mb-3">
                                             <label class="form-label">描述</label>
@@ -133,7 +137,12 @@ else
                     </div>
                     <div class="mb-3">
                         <label class="form-label">区域</label>
-                        <input name="Area" class="form-control" placeholder="如 五楼研讨区" required />
+                        <select name="Area" class="form-select" required>
+                            <option value="">请选择区域</option>
+                            <option value="二楼自习区">二楼自习区</option>
+                            <option value="三楼阅览区">三楼阅览区</option>
+                            <option value="四楼电脑区">四楼电脑区</option>
+                        </select>
                     </div>
                     <div class="mb-3">
                         <label class="form-label">描述</label>
