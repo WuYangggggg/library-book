@@ -173,7 +173,7 @@ library-book/
 
 | 项目 | 内容 |
 |------|------|
-| 最终提交 | `8a39573` (chore: add node_modules and test-results to gitignore) |
+| 最终提交 | `004c2c8` (docs: delivery handover - README final, database/ init guide, docs/17 project retrospective) |
 | 最终标签 | `v1.0-final` |
 | 构建状态 | `dotnet build` 0 errors, 0 warnings |
 | 测试结果 | Playwright 7/7 PASS, HTTP Smoke 5/5 PASS, 兼容性测试 PASS |
