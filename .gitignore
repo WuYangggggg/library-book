@@ -43,3 +43,8 @@ packages/
 # OS
 Thumbs.db
 .DS_Store
+
+# Node.js
+node_modules/
+test-results/
+
