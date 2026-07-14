@@ -108,6 +108,7 @@ dotnet run
 - ✅ Sprint 2 实现 + 审计放行 — docs/14-管理端全部功能 + docs/14-管理端与权限开发-审计
 - ✅ Sprint 3 实现 + 审计放行 — docs/15 + docs/15-审计
 - ✅ Sprint 4 实现 + 审计放行 — docs/16-功能完善与体验优化记录 + docs/16-审计
+- ✅ Sprint 5 联调测试与缺陷闭环 — docs/16-联调测试与缺陷闭环
 
 ## 已实现范围
 
@@ -158,6 +159,40 @@ dotnet run
 - **统计页日期范围筛选**：自定义日期区间查询，数字卡片 + 图表联动更新
 - **操作日志筛选分页**：按操作类型/管理员/日期筛选，分页导航
 - **首页统计概览**：今日预约数/空闲座位/可用座位总数数字卡片
+
+## 自动化测试
+
+### 前置要求
+
+- Node.js (>=18) + npm
+- Microsoft Edge（系统已安装）
+
+### 安装
+
+```bash
+npm install -D @playwright/test
+```
+
+### 运行 Playwright 自动点击烟雾测试
+
+```bash
+npx playwright test --reporter=list
+```
+
+覆盖 7 条测试：用户端 3 条（首页/座位列表/用户切换+我的预约）+ 管理端 3 条（登录页/登录提交/未登录拦截）+ 关键规则 1 条（座位详情）。
+
+### 运行脚本烟雾测试
+
+```bash
+# PowerShell（内联）
+powershell -ExecutionPolicy Bypass -Command "try { $r = Invoke-WebRequest -Uri 'http://localhost:5126/' -UseBasicParsing -TimeoutSec 10; if ($r.StatusCode -eq 200) { Write-Host 'PASS' } } catch { Write-Host 'FAIL' }"
+```
+
+覆盖 5 条 HTTP 200 校验：首页/隐私政策/座位列表/我的预约/管理员登录。
+
+### 测试报告
+
+详细测试结果见 `docs/16-联调测试与缺陷闭环.md`。
 
 ## 已知限制
 
